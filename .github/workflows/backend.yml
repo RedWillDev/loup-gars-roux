@@ -1,0 +1,48 @@
+name: Backend Docker
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'selfhost/backend.mjs'
+      - 'selfhost/worker.ts'
+      - 'drizzle/**'
+      - 'lib/**'
+      - 'package*.json'
+      - '.github/workflows/backend.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t loup-backend:test .
+      - name: Smoke test API and CORS
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name loup-test -p 127.0.0.1:3000:3000 loup-backend:test
+          trap 'docker logs loup-test; docker rm -f loup-test' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:3000/health >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:3000/health
+          status=$(curl -sS -o /tmp/room.json -D /tmp/room.headers -w '%{http_code}' -X POST -H 'Origin: https://loup.redcorp.tech' -H 'Content-Type: application/json' --data '{"operation":"create","expected":8}' http://127.0.0.1:3000/api/werewolf)
+          test "$status" = 201 || { cat /tmp/room.json; exit 1; }
+          grep -qi '^access-control-allow-origin: https://loup.redcorp.tech' /tmp/room.headers
+          grep -qi '^set-cookie: .*HttpOnly' /tmp/room.headers
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://invalid.example' -H 'Content-Type: application/json' --data '{}' http://127.0.0.1:3000/api/werewolf)
+          test "$status" = 403
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://loup.redcorp.tech' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' http://127.0.0.1:3000/api/werewolf)
+          test "$status" = 204
+      - name: Publish image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag loup-backend:test ghcr.io/redwilldev/loup-gars-roux-backend:latest
+          docker tag loup-backend:test ghcr.io/redwilldev/loup-gars-roux-backend:$GITHUB_SHA
+          docker push ghcr.io/redwilldev/loup-gars-roux-backend:latest
+          docker push ghcr.io/redwilldev/loup-gars-roux-backend:$GITHUB_SHA
