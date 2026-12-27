@@ -1,0 +1,710 @@
+/* ================= v14 : portraits, vidéos, épure ================= */
+body {
+  font-size: 17px;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: 0;
+}
+h1 {
+  font-weight: 800;
+}
+.v-small {
+  font-size: 0.88rem;
+}
+.v-count {
+  font-family: var(--v-serif);
+  font-style: italic;
+  color: var(--v-gold-2);
+}
+/* Panneaux plus calmes : un seul contour, pas d'ornement */
+.v-entry-form,
+.v-panel,
+.v-stage,
+.v-side,
+.v-invite,
+.v-victory,
+.v-launch-bar,
+.v-player-lobby,
+.v-player-day,
+.v-finale,
+.v-scene-head {
+  box-shadow: 0 30px 60px -34px #000;
+}
+
+/* Accueil : le loup en vidéo, plein écran */
+.v-home {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: #070403;
+}
+.v-home-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.v-home-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(#0000 35%, #070403e6 72%, #070403),
+    radial-gradient(120% 60% at 50% 0%, #0000, #0006);
+}
+.v-home .v-home-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  gap: 16px;
+}
+.v-home .v-home-content h1 {
+  font-size: clamp(3.4rem, 15vw, 6.2rem);
+  line-height: 0.95;
+  text-shadow: 0 6px 30px #000;
+}
+.v-home .v-home-content > p {
+  font-size: 1.1rem;
+  color: #e6d8bd;
+  max-width: 34ch;
+}
+.v-home .v-home-content small {
+  color: var(--v-muted);
+}
+.v-cast {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  overflow: hidden;
+  margin-top: 26px;
+  mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000);
+  -webkit-mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000);
+}
+.v-cast-track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: v-cast 90s linear infinite;
+}
+.v-cast .lg-role-card {
+  width: 74px;
+  opacity: 0.9;
+}
+@keyframes v-cast {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 900px) {
+  .v-home {
+    align-items: center;
+    justify-items: start;
+    padding-left: 8vw;
+  }
+  .v-home .v-home-content {
+    justify-items: start;
+    text-align: left;
+  }
+  .v-home-shade {
+    background: linear-gradient(90deg, #070403f2 0%, #070403b3 40%, #0000 75%);
+  }
+  .v-cast {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    margin: 0;
+  }
+  .v-home-film {
+    object-position: 70% 30%;
+  }
+}
+
+/* Grille de rôles : la carte est le bouton */
+.v-role-grid {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+.v-role-tile {
+  padding: 0 0 8px;
+  gap: 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff06;
+}
+.v-role-tile.v-picked {
+  background: color-mix(in srgb, var(--role) 22%, #120e0a);
+  border-color: color-mix(in srgb, var(--role) 75%, #fff3);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--role) 60%, transparent),
+    0 14px 30px -18px var(--role);
+}
+.v-role-art {
+  width: 100%;
+  display: block;
+}
+.v-role-art:hover {
+  transform: none;
+}
+.v-role-art .lg-role-card {
+  border-radius: 13px 13px 0 0;
+  box-shadow: none;
+}
+.v-role-art:hover img {
+  transform: scale(1.05);
+}
+.v-role-art img {
+  transition: transform 0.5s var(--v-ease);
+}
+.v-role-tile.v-locked:not(.v-picked) .lg-role-card img {
+  filter: grayscale(0.9) brightness(0.45);
+}
+.v-role-tile .v-lock {
+  top: 42%;
+}
+.v-count-badge {
+  right: 6px;
+  top: 6px;
+  z-index: 2;
+}
+.v-new {
+  left: 6px;
+  top: 6px;
+  bottom: auto;
+  z-index: 2;
+  text-transform: none;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  border-radius: 99px;
+  padding: 2px 8px;
+}
+.v-role-tile > .v-toggle,
+.v-role-tile > .v-counter {
+  margin: 0 8px;
+  justify-self: stretch;
+  justify-content: center;
+}
+.v-role-tile > .v-counter {
+  display: flex;
+  justify-content: space-between;
+}
+.v-reserve .lg-small-card {
+  width: 56px;
+}
+.v-order-row .lg-small-card {
+  width: 34px;
+}
+
+/* Narrateur : bandeau portrait du rôle appelé */
+.v-step-hero {
+  position: relative;
+  display: block;
+  margin: -18px -18px 0;
+  border-radius: var(--v-radius) var(--v-radius) 0 0;
+  overflow: hidden;
+}
+.v-step-hero .lg-role-card {
+  aspect-ratio: 16/8;
+  border-radius: 0;
+  box-shadow: none;
+  animation: v-banner-in 0.9s var(--v-ease) both;
+}
+.v-step-hero .lg-role-card:after {
+  box-shadow: none;
+  background: linear-gradient(#0000 30%, #120f0b 96%);
+}
+.v-step-title {
+  position: absolute;
+  left: 18px;
+  right: 60px;
+  bottom: 10px;
+  display: grid;
+  gap: 2px;
+}
+.v-step-title h2 {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  text-shadow: 0 2px 14px #000;
+}
+.v-step-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--v-serif);
+  font-style: italic;
+  color: var(--v-gold-2);
+  font-size: 0.95rem;
+}
+.v-step-badge {
+  position: static;
+  transform: none;
+  font-family: var(--v-sans);
+  font-style: normal;
+}
+.v-step-help {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  background: #0a0806b3;
+  backdrop-filter: blur(6px);
+}
+.v-actors {
+  font-size: 1rem;
+}
+@keyframes v-banner-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.v-actor-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.v-actor-card .lg-role-card {
+  width: 100%;
+  border-radius: 13px;
+}
+.v-timeline button {
+  width: 72px;
+}
+.v-timeline .lg-small-card {
+  width: 34px;
+}
+
+/* Fiche de rôle */
+.v-sheet-hero {
+  display: block;
+  position: relative;
+  margin: -20px -20px 0;
+  padding: 0;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  background: none;
+}
+.v-sheet-hero .lg-role-card {
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  box-shadow: none;
+  animation: v-banner-in 0.8s var(--v-ease) both;
+}
+.v-sheet-hero .lg-role-card:after {
+  box-shadow: none;
+  background: linear-gradient(#0000 35%, var(--v-panel-solid) 98%);
+}
+.v-sheet-title {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 8px;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.v-sheet-title [data-slot='dialog-title'] {
+  font-size: 1.9rem !important;
+  text-shadow: 0 2px 14px #000;
+}
+.v-sheet-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #0a0806b3;
+  backdrop-filter: blur(6px);
+}
+
+/* Découverte : carte verticale, vidéo puis portrait */
+.v-personal-stage {
+  width: min(74vw, 34dvh, 330px);
+}
+.v-personal-compact .v-personal-stage {
+  width: min(56vw, 30dvh, 240px);
+}
+.v-flip {
+  aspect-ratio: 9/16;
+}
+.v-flip-front {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 24px 60px -20px #000,
+    0 0 0 1px #e8c98a55;
+}
+.v-film,
+.v-still {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.v-film {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.v-film.v-on {
+  opacity: 1;
+}
+.v-still {
+  opacity: 0;
+  transition: opacity 0.5s var(--v-ease);
+}
+.v-still.v-on {
+  opacity: 1;
+}
+.v-personal header {
+  display: grid;
+  gap: 4px;
+}
+.v-tap-hint {
+  top: auto;
+  bottom: 16%;
+}
+.v-floating-card {
+  width: min(38vw, 150px);
+}
+
+/* Révélation d'un mort */
+.v-reveal-flip {
+  width: min(62vw, 32dvh, 300px);
+  aspect-ratio: 9/16;
+}
+.v-reveal-flip .v-flip-front .lg-role-card {
+  box-shadow:
+    0 0 0 1px #ff6a5a66,
+    0 30px 80px -20px #b3242f;
+}
+.v-show .v-kenburns img {
+  animation: v-kb 7s var(--v-ease) both;
+}
+@keyframes v-kb {
+  from {
+    transform: scale(1.14) translateY(2%);
+  }
+  to {
+    transform: none;
+  }
+}
+.v-revelation h1 {
+  font-size: clamp(1.6rem, 6.5vw, 2.4rem);
+}
+
+/* Fin de partie */
+.v-final-card {
+  padding: 0 0 10px;
+  overflow: hidden;
+}
+.v-final-card .lg-role-card {
+  width: 100%;
+  border-radius: 13px 13px 0 0;
+  box-shadow: none;
+  margin-bottom: 6px;
+}
+.v-final-card:not(.v-winner) .lg-role-card img {
+  filter: saturate(0.6) brightness(0.8);
+}
+
+/* Entrée */
+.v-entry-art {
+  width: 96px;
+}
+@media (min-width: 900px) {
+  .v-entry-art {
+    width: 150px;
+  }
+}
+@media (max-width: 420px) {
+  .v-role-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .v-role-art {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-home-film {
+    display: none;
+  }
+  .v-home {
+    background: #070403 url('/media/portrait/wolf.webp') center/cover;
+  }
+}
+.v-step-hero .lg-role-card {
+  max-height: min(36vh, 300px);
+  width: 100%;
+}
+.v-sheet-hero .lg-role-card {
+  max-height: min(34vh, 280px);
+  width: 100%;
+}
+.v-actor-cards {
+  max-width: 460px;
+}
+.v-role-sheet > * {
+  flex-shrink: 0;
+}
+
+/* ================= v15 : révélation, feuille d'aide ================= */
+.v-personal {
+  gap: 12px;
+  padding-top: 4px;
+}
+.v-personal header h1 {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+}
+.v-personal-stage {
+  width: min(88vw, calc((100dvh - 270px) * 0.5625), 420px);
+}
+.v-personal-compact .v-personal-stage {
+  width: min(70vw, calc((100dvh - 300px) * 0.5625), 300px);
+}
+.v-still-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 48px 12px 16px;
+  background: linear-gradient(#0000, #000c 60%);
+  animation: v-rise 0.5s var(--v-ease) both;
+}
+.v-still-name strong {
+  font-family: var(--v-serif);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  color: #fff4dc;
+  text-shadow: 0 2px 12px #000;
+}
+.v-card-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(88vw, 420px);
+  min-height: 50px;
+}
+.v-help-round {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #e3a64b1f;
+  border-color: #e3a64b66;
+  color: var(--v-gold-2);
+}
+.v-hide-card {
+  flex: 1;
+  max-width: 260px;
+}
+.v-card-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--v-muted);
+  font-size: 0.95rem;
+}
+.v-countdown {
+  width: min(60vw, 240px);
+}
+/* Feuille qui sort du bas */
+.v-bottom-sheet {
+  top: auto !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  --tw-translate-x: 0px !important;
+  --tw-translate-y: 0px !important;
+  --tw-enter-translate-y: 0 !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 auto !important;
+  max-height: 78dvh !important;
+  border-radius: 24px 24px 0 0 !important;
+  border-bottom: 0 !important;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom)) !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  animation: v-sheet-up 0.38s var(--v-ease) both !important;
+}
+.v-bottom-sheet > * {
+  flex-shrink: 0;
+}
+.v-sheet-grip {
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: #ffffff33;
+  margin: 0 auto 2px;
+}
+.v-sheet-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.v-sheet-line [data-slot='dialog-title'] {
+  flex: 1;
+  font-size: 1.6rem !important;
+}
+@keyframes v-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Comédien */
+.v-actor-mode {
+  margin: 2px 0 4px;
+}
+.v-actor-mode button {
+  font-size: 0.88rem;
+  padding: 0 6px;
+}
+.v-reserve.v-locked {
+  opacity: 0.5;
+}
+.v-reserve.v-locked .lg-small-card img {
+  filter: grayscale(1);
+}
+.v-actor-card.v-locked {
+  position: relative;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.v-actor-card.v-locked img {
+  filter: grayscale(1) brightness(0.6);
+}
+/* Questions Juge / Servante */
+.v-question {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid;
+}
+.v-question h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+}
+.v-question p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+.v-question .v-actions > .v-button {
+  flex: 1 1 140px;
+}
+.v-question.v-judge {
+  border-color: #d9a86a;
+  background: linear-gradient(135deg, #6b4a2b55, #2a1c1055);
+  color: #ffe2b8;
+}
+.v-question.v-servant {
+  border-color: #7fb3b8;
+  background: linear-gradient(135deg, #1f5a6055, #0f1d1f55);
+  color: #dff0ee;
+}
+
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/LilitaOne-400.woff2') format('woff2');
+}
+/* Barre de l'aperçu (page /apercu seulement) */
+.v-demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: #ffc53d;
+  color: var(--k-ink);
+  border-bottom: 3px solid var(--k-ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.v-demo-bar strong {
+  font-family: var(--v-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+.v-demo-bar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.v-demo-bar select {
+  flex: 1;
+  min-width: 0;
+  max-width: 280px;
+  height: 38px;
+  border: 2px solid var(--k-ink);
+  border-radius: 10px;
+  background: var(--k-cream);
+  color: var(--k-ink);
+  font: inherit;
+  padding: 0 8px;
+}
+.v-demo-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border: 2px solid var(--k-ink);
+  border-radius: 10px;
+  background: var(--k-cream);
+  color: var(--k-ink);
+  font-weight: 800;
+  box-shadow: 0 2px 0 var(--k-ink);
+}
+/* La nuit, l'écran des joueurs prend la couleur du rôle appelé */
+.v-shell:not(.v-narrator-mode).v-night-mode .v-tint {
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    110% 70% at 50% 38%,
+    var(--tint, transparent) 0%,
+    color-mix(in srgb, var(--tint, transparent) 45%, transparent) 45%,
+    transparent 80%
+  );
+}
+.v-demo-bar select {
+  min-width: 120px;
+}
+.v-shell:not(.v-narrator-mode).v-night-mode .v-tint {
+  opacity: 0.92;
+  mix-blend-mode: normal;
+  background: radial-gradient(
+    120% 80% at 50% 40%,
+    var(--tint, transparent) 0%,
+    color-mix(in srgb, var(--tint, transparent) 72%, #060820) 55%,
+    color-mix(in srgb, var(--tint, transparent) 38%, #060820) 100%
+  );
+}

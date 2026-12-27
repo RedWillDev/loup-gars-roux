@@ -1,0 +1,141 @@
+/* Le mode nuit du meneur ne dépend jamais de la couleur du rôle appelé. */
+body:has(.v-narrator-mode.v-night-mode),
+.v-shell.v-narrator-mode.v-night-mode {
+  color-scheme: dark;
+  --paper: #120f17;
+  --red: #ff99a9;
+  --rose: #432430;
+  --v-ink: #f7edf0;
+  --v-text: #f7edf0;
+  --v-muted: #cdbdc9;
+  --v-line: #4b3744;
+  --v-gold: #ff9daf;
+  --v-gold-2: #ffc5cc;
+  --v-panel: #211b26;
+  --v-panel-solid: #211b26;
+  --v-village: #92dfc5;
+  --v-solo: #d1b1ff;
+  --v-wolf: #ff97a8;
+  --primary: #ff9bad;
+  --input: #584350;
+  --k-ink: #f7edf0;
+  --k-cream: #332938;
+  background: var(--paper);
+  color: var(--v-text);
+}
+.v-narrator-mode.v-night-mode {
+  & :is(.v-topbar, .v-mini-code, .v-narrator) {
+    color: var(--v-text);
+  }
+  & :is(.v-secret-pin, .v-panel, .v-stage, .v-scene-head, .v-side, .v-victory, .v-launch-bar) {
+    background: var(--v-panel-solid);
+    box-shadow: none;
+  }
+  &
+    :is(
+      .v-target,
+      .v-person,
+      .v-tabs,
+      .v-reserve,
+      .v-option,
+      .v-segment,
+      .v-step-badge,
+      .v-actor-reserve,
+      .v-button.v-ghost,
+      .v-step-hero .v-actors
+    ) {
+    background: #302635;
+    color: var(--v-text);
+    border-color: var(--v-line);
+    box-shadow: none;
+  }
+  &
+    :is(
+      .v-say,
+      .v-question,
+      .v-notice,
+      .v-banner,
+      .v-seer-result,
+      .v-power-button,
+      .v-lovers,
+      .v-chain-step,
+      .v-death,
+      .v-house-rule,
+      .v-announce
+    ) {
+    background: #34212d;
+    color: var(--v-text);
+  }
+  & :is(.v-say, .v-step-hero .v-actors) {
+    color: #ffe0e4;
+  }
+  &
+    :is(
+      .v-icon-button,
+      .v-input,
+      .v-select,
+      .v-timeline button,
+      .v-actor-card,
+      .v-order-row,
+      .v-counter
+    ) {
+    background: #302635 !important;
+    color: var(--v-text) !important;
+    border-color: var(--v-line) !important;
+  }
+  & :is(.v-target.v-on, .v-timeline button.v-now, .v-actor-card.v-on, .v-reserve.v-on) {
+    background: #492632 !important;
+    box-shadow: inset 0 0 0 2px var(--red);
+  }
+  & .v-target:disabled {
+    opacity: 0.55;
+  }
+  & .v-target.v-on .v-avatar,
+  & .v-tabs button.v-active,
+  & .v-segment i {
+    background: #952842;
+    color: white;
+  }
+  & .v-segment .v-active {
+    color: white;
+  }
+  & .v-button:not(.v-ghost):not(:disabled) {
+    background: linear-gradient(#bc2848, #9a1933);
+    color: white;
+    box-shadow: 0 3px #640d25;
+  }
+  & .v-button:disabled {
+    background: #372d3b;
+    color: #b9a6b0;
+    box-shadow: none;
+  }
+  & .v-sync {
+    color: #8edfc1;
+  }
+  & .v-offline {
+    color: #ffb0ac;
+  }
+  & .v-camp-village {
+    background: #143932;
+    color: #a6e6c6;
+  }
+  & .v-camp-wolves {
+    background: #482130;
+    color: #ffadc0;
+  }
+  & .v-camp-solo {
+    background: #352741;
+    color: #dfc4ff;
+  }
+}
+body:has(.v-narrator-mode.v-night-mode)
+  :is(.v-dialog, [data-slot='alert-dialog-content'], [data-slot='select-content']) {
+  background: var(--v-panel-solid) !important;
+  color: var(--v-text) !important;
+  border-color: var(--v-line) !important;
+  & :is(.v-input, .v-select, .v-icon-button, .v-button.v-ghost, .v-person, .v-option, .v-order-row) {
+    background: #302635 !important;
+    color: var(--v-text) !important;
+    border-color: var(--v-line) !important;
+  }
+}

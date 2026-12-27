@@ -1,0 +1,6 @@
+/* Ordre de cascade partagé par le serveur et l’aperçu. */
+@import './styles/base.css';
+@import './styles/portraits.css';
+@import './styles/interface.css';
+@import './styles/scenes.css';
+@import './styles/composition.css';

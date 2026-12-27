@@ -1,0 +1,319 @@
+/* Le décor touche le bord du téléphone. Seules les commandes évitent l'encoche. */
+html:has(.v-entry-mode),
+body:has(.v-entry-mode) {
+  background: #180e17;
+}
+.v-shell.v-entry-mode {
+  padding-bottom: 0;
+  background: linear-gradient(#180e17 50%, #fffafa 50%);
+}
+.gate {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: 100svh;
+  min-height: 100dvh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  isolation: isolate;
+  max-width: 620px;
+  margin: auto;
+  background: #fffafa;
+}
+.gate-art {
+  position: absolute;
+  inset: 0 0 165px;
+  z-index: -1;
+  background: #240e15;
+  overflow: hidden;
+}
+.gate-art :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.gate-art:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#17020c66, transparent 18%, transparent 65%, #230c17b0 87%, #fffafa);
+}
+.gate-nav {
+  position: absolute;
+  inset: max(12px, calc(var(--safe-top) + 6px)) 14px auto;
+  display: flex;
+  justify-content: space-between;
+}
+.gate-nav button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 22px;
+  border: 1px solid #fff6;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  background: #1f0e17aa;
+  backdrop-filter: blur(10px);
+  padding: 10px 14px;
+}
+.gate-content {
+  display: grid;
+  gap: 13px;
+  width: min(100%, 480px);
+  margin: auto;
+  text-align: center;
+  padding: 0 20px max(16px, env(safe-area-inset-bottom));
+}
+.gate:not(.gate-edit) h1 {
+  font-size: var(--gate-title);
+  color: white;
+  line-height: 1;
+  text-transform: uppercase;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.115em #310f16;
+  text-shadow:
+    0 0.085em #310f16,
+    0 0.12em #a80e26;
+  transform: rotate(-3deg);
+}
+.gate-facts,
+.gate-links,
+.gate-join {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+.gate-facts {
+  font-size: 15px;
+  font-weight: 700;
+  padding-top: 12px;
+}
+.gate-facts i {
+  width: 3px;
+  height: 3px;
+  background: #a48486;
+  border-radius: 50%;
+}
+.gate-facts svg {
+  color: var(--red);
+}
+.gate-join {
+  gap: 10px;
+}
+.gate-join .v-button {
+  flex: 1;
+}
+.gate .gate-code {
+  text-align: center;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  padding: 0 6px;
+}
+.gate-join .gate-code {
+  width: 46%;
+  min-width: 0;
+}
+.gate-form {
+  display: grid;
+  gap: 15px;
+  text-align: left;
+  background: white;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 6px 26px #39111b17;
+}
+.gate-form label {
+  font-weight: 700;
+}
+.gate-form input {
+  margin-top: 5px;
+}
+.gate-form .v-entry-number {
+  margin: 0;
+}
+.gate-links {
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.gate-edit {
+  padding-top: 120px;
+}
+.gate-edit .gate-art {
+  bottom: 36%;
+}
+.gate-edit .gate-content {
+  padding-bottom: 6svh;
+}
+.album {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.album button {
+  position: relative;
+  font-size: 14px;
+  font-weight: 700;
+  align-self: start;
+}
+.album button > img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 5px;
+}
+.album button svg {
+  position: absolute;
+  top: 35%;
+  left: 40%;
+  color: white;
+  filter: drop-shadow(0 1px 5px #000);
+}
+.reel {
+  max-height: 61dvh;
+  margin: auto;
+  border-radius: 14px;
+}
+@media (min-width: 700px) {
+  .v-entry-mode {
+    background: #f0e6e5;
+  }
+  .gate {
+    box-shadow: 0 0 40px #40141c1f;
+  }
+}
+@media (max-height: 680px) {
+  .gate-content {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .gate-facts {
+    padding-top: 5px;
+  }
+  .gate-art {
+    bottom: 167px;
+  }
+  .gate-nav {
+    top: calc(var(--safe-top) + 6px);
+  }
+  .gate-edit .gate-art {
+    bottom: 30%;
+  }
+}
+.gate-content {
+  min-width: 0;
+}
+/* Le voile dépasse le titre sans être rogné par sa boîte. Sa fin suit la ligne des infos. */
+.gate:not(.gate-edit) .gate-art:after {
+  background: linear-gradient(#120917a3, transparent 19% 68%, #230c1780 96%);
+}
+.gate:not(.gate-edit) .gate-content {
+  --gate-title: clamp(37px, min(13.45vw, 7.6dvh), 64px);
+  gap: clamp(7px, 1.15dvh, 10px);
+  padding-bottom: max(6px, var(--safe-bottom));
+  --fade: calc(2.4 * var(--gate-title) + 22px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  padding-inline: max(18px, calc((100% - 430px) / 2));
+}
+.gate:not(.gate-edit) .gate-content:before {
+  content: '';
+  position: absolute;
+  inset: calc(-1.4 * var(--gate-title)) 0 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    #fffafa00 0,
+    #fffafa02 calc(0.14 * var(--fade)),
+    #fffafa09 calc(0.26 * var(--fade)),
+    #fffafa1c calc(0.4 * var(--fade)),
+    #fffafa40 calc(0.52 * var(--fade)),
+    #fffafa76 calc(0.64 * var(--fade)),
+    #fffafab3 calc(0.75 * var(--fade)),
+    #fffafae1 calc(0.85 * var(--fade)),
+    #fffafaf9 calc(0.94 * var(--fade)),
+    #fffafa var(--fade)
+  );
+}
+.gate:not(.gate-edit) h1 {
+  white-space: nowrap;
+  text-shadow:
+    0 0.085em #310f16,
+    0 0.12em #a80e26 !important;
+}
+.gate:not(.gate-edit) .gate-facts {
+  padding: 3px 0 0;
+  margin-top: 4px;
+}
+.gate-facts {
+  gap: 5px;
+  font-size: clamp(13px, 3.8vw, 16px);
+}
+.gate:not(.gate-edit) .gate-art {
+  /* Les bords des cartes sont à quelques pixels du bord du film. */
+  bottom: max(calc(140px + var(--safe-bottom)), calc(100% - 176.66vw));
+}
+.gate:not(.gate-edit) .gate-art :is(img, video) {
+  object-position: 50% 0%;
+}
+.gate:not(.gate-edit) .gate-art video {
+  transition: object-position 1.35s ease-in-out;
+}
+.gate:not(.gate-edit) .gate-art video:not(.gate-cast) {
+  object-position: 50% 58%;
+}
+.gate:not(.gate-edit) :is(.v-button, .gate-code) {
+  min-height: 44px;
+  height: clamp(44px, 6dvh, 48px);
+}
+.gate-links {
+  column-gap: 8px;
+}
+.gate-links .v-link {
+  min-height: 40px;
+  font-size: clamp(12px, 3.55vw, 14px);
+  padding-inline: 2px;
+  gap: 4px;
+}
+.v-demo-app .gate {
+  --safe-top: 0px;
+  min-height: calc(100dvh - var(--demo-space, 54px));
+}
+
+.gate {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gate-edit .gate-content {
+  justify-self: center;
+}
+.gate-join .v-button {
+  white-space: nowrap;
+  min-width: 0;
+}
+.gate-art {
+  pointer-events: none;
+}
+.gate-art img {
+  height: 100%;
+}
+@media (max-width: 350px) {
+  .gate-join .v-button {
+    font-size: 16px;
+    padding-inline: 9px;
+  }
+  .gate-facts svg {
+    display: none;
+  }
+  .gate-form {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,802 @@
+/* Encre, papier et rouge cerise */
+:root {
+  --red: #bf1536;
+  --rose: #ffedf0;
+  --paper: #fffafa;
+  --v-ink: #301920;
+  --v-text: #301920;
+  --v-muted: #705961;
+  --v-gold: var(--red);
+  --v-gold-2: #ad1332;
+  --v-village: #12684f;
+  --v-solo: #6e418e;
+  --v-line: #eddfe2;
+  --v-line-strong: #dbc7cc;
+  --v-panel-solid: #fff;
+  --v-panel: white;
+  --v-display: 'Lilita One', system-ui, sans-serif;
+  --v-serif: var(--v-display);
+  --k-ink: #301920;
+  --k-cream: white;
+  --primary: #c51634;
+  --primary-foreground: white;
+  --accent: var(--rose);
+  --accent-foreground: var(--red);
+  --input: #cdbdc1;
+  --ring: var(--red);
+}
+html,
+body,
+.v-shell {
+  background: var(--paper);
+}
+.v-shell {
+  font-family: var(--v-sans);
+}
+h1,
+h2,
+h3,
+.v-brand,
+.v-room-code,
+.v-dialog [data-slot='dialog-title'] {
+  font-family: var(--v-display);
+  font-weight: 400;
+  text-shadow: none !important;
+  letter-spacing: 0;
+}
+.v-eyebrow {
+  font: 800 0.83rem var(--v-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.v-button,
+.v-button.v-night {
+  background: linear-gradient(#e82a48, #c51234);
+  color: white;
+  box-shadow: 0 3px #8f0b25;
+  font: 400 1.16rem var(--v-display);
+  text-shadow: none;
+  padding: 0 16px;
+  min-height: 50px;
+}
+.v-button:disabled {
+  background: #ece3e6;
+  color: #745b64;
+  opacity: 1;
+  box-shadow: none;
+}
+.v-button.v-glow:not(:disabled) {
+  animation: none;
+}
+.v-button.v-ghost {
+  background: white;
+  border: 1.5px solid #e8bec7;
+  color: var(--red);
+  box-shadow: 0 2px #eedade;
+}
+.v-icon-button,
+.v-icon-button.v-active,
+.v-input,
+.v-counter,
+.v-select,
+.v-timeline button,
+.v-actor-card,
+.v-order-row {
+  background: white !important;
+  color: var(--v-ink) !important;
+  border: 1px solid var(--v-line-strong);
+  box-shadow: none;
+}
+.v-icon-button.v-active {
+  color: var(--red) !important;
+  background: var(--rose) !important;
+}
+.v-input {
+  font-size: 17px;
+  height: 52px;
+}
+.v-input:focus {
+  box-shadow: 0 0 0 3px #e52c4922;
+  border-color: var(--red);
+}
+.v-input::placeholder {
+  color: #866f76;
+}
+.v-counter button {
+  color: var(--red);
+}
+.v-main {
+  max-width: 960px;
+  padding: 8px 14px 32px;
+}
+.v-topbar {
+  position: relative;
+  background: transparent;
+  max-width: 960px;
+  margin: auto;
+}
+.v-topbar .v-link {
+  justify-self: start;
+}
+.v-brand {
+  font-size: 20px;
+}
+.v-wake {
+  height: 36px;
+  width: 36px;
+}
+.v-sync {
+  width: 22px;
+}
+.v-demo-bar {
+  background: #41202b;
+  color: #fff;
+  border: 0;
+  position: relative;
+}
+.v-demo-bar button,
+.v-demo-bar select {
+  border: 0;
+  box-shadow: none;
+}
+.v-invite,
+.v-secret-pin,
+.v-panel,
+.v-stage,
+.v-side,
+.v-victory,
+.v-launch-bar,
+.v-player-day,
+.v-finale,
+.v-scene-head {
+  background: white;
+  border: 1px solid var(--v-line);
+  box-shadow: 0 4px 14px #3a0c1906;
+}
+.v-invite {
+  background: linear-gradient(115deg, #85152c, #c42342);
+  color: white;
+  flex-wrap: nowrap;
+  padding: 11px 15px;
+  gap: 4px;
+}
+.v-invite .v-eyebrow,
+.v-room-code {
+  color: white;
+}
+.v-invite .v-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  color: #ffe1e5;
+}
+.v-invite .v-button {
+  min-height: 42px;
+  font-size: 16px;
+  border: 0;
+  box-shadow: none;
+  padding: 0 12px;
+}
+.v-room-code {
+  font-size: clamp(21px, 6.6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: 0.035em;
+}
+.v-secret-pin {
+  gap: 7px;
+  padding: 10px;
+}
+.v-secret-pin strong {
+  font-size: 19px;
+  letter-spacing: 0.08em;
+}
+.v-setup,
+.v-narrator,
+.v-layout,
+.v-stage-body,
+.v-panel,
+.v-role-tools {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.v-setup {
+  gap: 12px;
+}
+.v-setup-head {
+  align-items: center;
+}
+.v-setup-head h1 {
+  font-size: 29px;
+}
+.v-stepper,
+.v-segment,
+.v-tabs {
+  top: 0;
+  background: #f3e8eb;
+  border: 0;
+  box-shadow: none;
+}
+.v-stepper {
+  padding: 4px;
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.v-stepper button {
+  flex-direction: row;
+  gap: 4px;
+  justify-content: center;
+  min-height: 40px;
+  padding: 2px;
+  color: #694551;
+}
+.v-stepper button.v-active,
+.v-segment button.v-active {
+  color: var(--red);
+}
+.v-stepper-ink,
+.v-segment i {
+  background: white;
+  box-shadow: 0 2px 6px #48112312;
+}
+.v-step-dot {
+  display: none;
+}
+.v-stepper button small {
+  font-weight: 700;
+}
+.v-panel {
+  padding: 14px;
+}
+.v-panel[data-picker] {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.v-filters {
+  gap: 4px;
+  justify-content: space-between;
+}
+.v-filters button {
+  padding: 7px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  flex: 1;
+  color: #62454c;
+  background: white;
+}
+.v-tabs button.v-active,
+.v-filters button.v-active {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+.deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 9px;
+  align-items: start;
+}
+.deck article {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  justify-items: stretch;
+}
+.choose {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 3px 6px #26051219;
+}
+.choose .lg-role-card,
+.album .lg-role-card {
+  width: 100%;
+  border-radius: inherit;
+  box-shadow: none;
+  aspect-ratio: 4/5;
+}
+.album .lg-role-card {
+  border-radius: 14px;
+}
+.lg-card-name {
+  font: 400 clamp(14px, 3.8vw, 18px)/1.07 var(--v-display);
+  padding: 34px 3px 9px;
+  background: linear-gradient(transparent, #17070de8 73%);
+  color: white;
+}
+.chosen .choose:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid #ea2245;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px white;
+}
+.explain,
+.tick,
+.limit {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  color: white;
+}
+.explain {
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(#16050b99 45%, transparent 48%);
+}
+.tick,
+.limit {
+  left: 6px;
+  top: 6px;
+  min-width: 27px;
+  height: 27px;
+  background: #da173c;
+  border-radius: 12px;
+  font: 16px var(--v-display);
+  border: 1.5px solid white;
+  padding: 2px;
+}
+.limit {
+  display: flex;
+  gap: 3px;
+  background: #24191def;
+  font-size: 14px;
+  padding: 3px 6px;
+}
+.choose:has(.limit) img {
+  filter: saturate(0.38);
+}
+.deck .v-counter {
+  height: 36px;
+  margin-top: 5px;
+  justify-content: space-between;
+  align-items: center;
+}
+.deck .v-counter span {
+  min-width: 16px;
+}
+.deck .v-counter button {
+  width: 38%;
+  height: 36px;
+}
+.v-launch-bar {
+  position: sticky;
+  bottom: max(5px, env(safe-area-inset-bottom));
+  box-shadow: 0 0 24px #40091a20;
+  max-height: 44dvh;
+  overflow: auto;
+  padding: 9px 13px;
+}
+.v-launch-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.v-launch-row p,
+.v-offline,
+.v-errors {
+  color: #a01333;
+}
+.v-launch-row p {
+  line-height: 1.15;
+  font-size: 13px;
+}
+.v-launch-row .v-button {
+  font-size: 16px;
+  min-height: 43px;
+  padding: 0 11px;
+}
+.v-seat-number,
+.v-avatar,
+.v-scene-icon,
+.v-is-night .v-scene-icon,
+.v-dialog-icon,
+.v-trophy {
+  background: var(--rose);
+  color: var(--red);
+  border: none;
+}
+.v-seat-empty {
+  opacity: 1;
+}
+.v-seat {
+  gap: 6px;
+}
+.v-dialog {
+  width: min(94vw, 480px) !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-shadow: 0 14px 50px #24051333;
+}
+.v-bottom-sheet {
+  max-height: 80dvh !important;
+}
+.v-sheet-grip {
+  background: #ded3d6;
+}
+.v-sheet-body dt {
+  font-weight: 400;
+}
+.v-sheet-title [data-slot='dialog-title'],
+.v-lock-line {
+  color: var(--v-ink);
+}
+.v-sheet-hero .lg-role-card:after {
+  background: linear-gradient(transparent, #fff 96%);
+}
+.v-sheet-body dl div,
+.v-say,
+.v-say-day,
+.v-notice,
+.v-say-sleep,
+.v-seer-result,
+.v-question,
+.v-house-rule,
+.v-power-button,
+.v-lovers,
+.v-banner,
+.v-chain-step,
+.v-death {
+  color: var(--v-ink);
+  background: #fff3f4;
+  border-color: #ecd8dc;
+}
+.v-say {
+  font-family: var(--v-sans);
+  font-weight: 700;
+  font-style: normal;
+  border-left-color: var(--red);
+}
+.v-say svg,
+.v-say-sleep svg {
+  color: var(--red);
+}
+.v-target,
+.v-reserve,
+.v-option,
+.v-person,
+.v-order-row,
+.v-final-card {
+  background: white;
+  color: var(--v-text);
+}
+.v-target.v-on,
+.v-reserve.v-on,
+.v-actor-card.v-on,
+.v-timeline button.v-now,
+.v-final-card.v-winner {
+  background: var(--rose) !important;
+  box-shadow: inset 0 0 0 2px var(--red);
+  border-color: transparent;
+}
+.v-target.v-on .v-avatar {
+  color: white;
+}
+.v-step-count,
+.v-step-title h2,
+.v-error,
+.v-error .v-link,
+.v-curtain strong {
+  color: white;
+}
+.v-camp-wolves {
+  color: #b10b2b;
+  background: #ffeaef;
+}
+.v-camp-solo {
+  background: #f4edff;
+}
+.v-camp-village {
+  background: #e8f7f1;
+}
+.v-still-name strong {
+  font-weight: 400;
+}
+.v-still-name .v-camp {
+  font-weight: 700;
+}
+.v-toast,
+.v-error {
+  width: max-content;
+  max-width: 92vw;
+}
+.waiting {
+  max-width: 510px;
+  margin: auto;
+  text-align: center;
+  padding: 4vh 0;
+}
+.waiting h1 {
+  font-size: clamp(29px, 8vw, 40px);
+  margin: 8px 0;
+  animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.68;
+    transform: scale(0.97);
+  }
+}
+.v-roster-public {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: left;
+  margin-bottom: 12px;
+}
+.v-roster-public .v-person {
+  gap: 7px;
+  min-width: 0;
+}
+.v-roster-public strong,
+.waiting .v-eyebrow {
+  overflow-wrap: anywhere;
+}
+.v-roster-public .v-avatar {
+  width: 26px;
+  height: 29px;
+  font-size: 14px;
+}
+.day-banner {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.day-banner .lg-role-card {
+  width: 100%;
+  aspect-ratio: 3/1;
+}
+.v-night-mode:not(.v-narrator-mode) {
+  background: #210f18;
+  color: white;
+}
+.v-night-mode:not(.v-narrator-mode) :is(h1, h2, .v-link, .v-brand, .v-sleep p, .v-sync, .v-count) {
+  color: white;
+  text-shadow: 0 2px 6px #000 !important;
+}
+.v-night-mode .v-sky {
+  background: #1b0c19;
+}
+.v-topbar .v-link,
+.v-brand {
+  white-space: nowrap;
+}
+.v-sheet-line {
+  flex-wrap: wrap;
+}
+.v-demo-app .v-topbar > .v-link {
+  visibility: hidden;
+}
+@media (min-width: 570px) {
+  .deck {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .deck {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .v-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+@media (max-width: 365px) {
+  .v-main {
+    padding-inline: 9px;
+  }
+  .v-filters button {
+    font-size: 13px;
+  }
+  .v-section-head {
+    flex-wrap: wrap;
+  }
+  .v-seat {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .v-stepper button strong {
+    font-size: 13px;
+  }
+  .v-launch-row strong {
+    font-size: 13px;
+  }
+  .v-topbar {
+    padding-inline: 8px;
+  }
+  .v-panel {
+    padding: 10px;
+  }
+  .v-order-row {
+    gap: 4px;
+  }
+}
+.v-question.v-servant,
+.v-question.v-judge,
+.v-announce,
+.v-actor-reserve,
+.v-step-badge {
+  background: var(--rose);
+  color: var(--v-ink);
+  border-color: #edcdd3;
+}
+.v-announce small,
+.v-announce svg,
+.v-mute-icon {
+  color: var(--red) !important;
+}
+.v-actor-cards,
+.v-reserve-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.v-actor-card,
+.v-reserve {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.v-actor-card .lg-role-card {
+  width: 100%;
+}
+.v-sheet-title {
+  background: linear-gradient(transparent, #fff 38%);
+  margin: 0 -20px -8px;
+  padding: 35px 20px 10px;
+}
+.v-sheet-title [data-slot='dialog-title'] {
+  font-size: clamp(20px, 6vw, 27px) !important;
+  line-height: 1.04;
+}
+.v-sheet-hero {
+  min-height: 180px;
+}
+.v-step-hero .v-step-title h2 {
+  color: white;
+}
+.deck-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: clamp(12px, 3.55vw, 15px);
+  color: var(--v-muted);
+}
+.v-demo-app .gate {
+  min-height: calc(100svh - 54px);
+}
+.v-demo-app .v-topbar > .v-link {
+  visibility: visible;
+}
+.v-demo-bar select {
+  min-width: 0;
+}
+.v-personal-stage {
+  min-width: 125px;
+}
+.v-errors summary {
+  cursor: pointer;
+}
+.v-error {
+  width: min(92vw, 400px);
+}
+.v-error button {
+  margin-left: auto;
+}
+@media (max-width: 365px) {
+  .v-room-code {
+    gap: 1px;
+  }
+  .v-filters button {
+    padding-inline: 3px;
+  }
+  .v-demo-bar strong {
+    display: none;
+  }
+  .v-invite {
+    padding-inline: 10px;
+  }
+  .v-seat-actions button {
+    width: 32px;
+  }
+}
+
+.v-dialog:not(.v-bottom-sheet) {
+  max-width: 94vw !important;
+}
+.v-dialog .v-sheet-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.v-setup > *,
+.v-panel > *,
+.v-narrator > *,
+.v-layout > *,
+.v-stage-body > *,
+.v-actor-reserve > *,
+.v-side > * {
+  min-width: 0;
+}
+.v-chip {
+  white-space: normal;
+}
+.v-section-head {
+  flex-wrap: wrap;
+}
+.v-check-row {
+  font-weight: 700;
+}
+.v-step-hero .v-step-badge {
+  background: white;
+}
+.v-actor-reserve {
+  grid-template-columns: minmax(0, 1fr);
+}
+.v-seat-empty {
+  min-height: 44px;
+}
+
+.v-demo-bar {
+  position: relative;
+}
+
+@media (max-width: 430px) {
+  .v-secret-pin {
+    grid-template-columns: auto 1fr auto;
+  }
+  .v-secret-pin p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+
+.v-copy-secret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--v-accent, #b80f34);
+}
+.v-copy-secret strong {
+  font-size: clamp(14px, 4.4vw, 19px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.v-seat-person .v-badge-id {
+  color: #65525a;
+  font-variant-numeric: tabular-nums;
+}
+.v-seat-actions .v-disconnect {
+  color: #b40b32;
+  background: #ffe8ec;
+}
+.v-seat-actions .v-disconnect:hover:not(:disabled) {
+  background: #ffd5dd;
+}
+@media (max-width: 560px) {
+  .v-secret-pin {
+    grid-template-columns: auto 1fr auto;
+  }
+  .v-secret-pin p {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .v-seat:not(.v-seat-empty) {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .v-seat-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 38px);
+  }
+  .v-seat-actions button {
+    width: 38px;
+    height: 36px;
+  }
+}
