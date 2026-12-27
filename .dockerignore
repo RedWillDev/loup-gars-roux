@@ -1,0 +1,10 @@
+**/node_modules
+.git
+**/data
+.env*
+public
+apercu
+standalone
+pages-dist
+backend-dist
+dist
