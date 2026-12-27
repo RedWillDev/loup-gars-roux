@@ -1,0 +1,23 @@
+{
+  "name": "loup-garou",
+  "main": "standalone/worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./standalone/public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/loup-garou",
+      "/loup-garou/"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "loup-garou",
+      "migrations_dir": "./standalone/migrations"
+    }
+  ]
+}
