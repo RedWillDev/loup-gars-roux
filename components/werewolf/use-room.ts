@@ -2,6 +2,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Action, View } from '@/lib/werewolf/engine';
 export type Saved = { code: string; session: string };
+// In split mode the compiled frontend sends cookies directly to the trusted API.
+// A normal build keeps the original same-origin Worker / standalone behaviour.
+const apiOrigin = (import.meta.env.VITE_API_ORIGIN || '').replace(/\/$/, '');
+function apiFetch(path: string, init?: RequestInit) {
+  return fetch(apiOrigin + path, { ...init, credentials: 'include' });
+}
 // getRandomValues is also available on local HTTP previews; IDs remain unpredictable.
 function requestId() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
@@ -82,7 +88,7 @@ export function useRoom() {
       const generation = navigation.current;
       const attempt = ++refreshId.current;
       try {
-        const res = await fetch(
+        const res = await apiFetch(
           `/api/werewolf?code=${encodeURIComponent(place.code)}&session=${encodeURIComponent(place.session)}`,
           { cache: 'no-store', signal: AbortSignal.timeout(10000) },
         );
@@ -211,7 +217,7 @@ export function useRoom() {
     setBusy(true);
     setError('');
     try {
-      const res = await fetch('/api/werewolf', {
+      const res = await apiFetch('/api/werewolf', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(
@@ -275,7 +281,7 @@ export function useRoom() {
     flushing.current = true;
     const generation = navigation.current;
     try {
-      const res = await fetch('/api/werewolf', {
+      const res = await apiFetch('/api/werewolf', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ operation: 'acknowledge', code: r.code, revision: r.revision, ...receipt }),
         signal: AbortSignal.timeout(8000), keepalive: true,
