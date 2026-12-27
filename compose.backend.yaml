@@ -1,0 +1,22 @@
+services:
+  loup-backend:
+    image: ghcr.io/redwilldev/loup-gars-roux-backend:latest
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      PUBLIC_ORIGIN: https://api-loup.redcorp.tech
+      FRONTEND_ORIGIN: https://loup.redcorp.tech
+      TRUSTED_PROXY_IP: ${TRUSTED_PROXY_IP:-}
+    expose:
+      - "3000"
+    volumes:
+      - loup-data:/app/data
+    networks:
+      - swag
+volumes:
+  loup-data:
+networks:
+  swag:
+    external: true
+    name: ${SWAG_NETWORK:-swag}
